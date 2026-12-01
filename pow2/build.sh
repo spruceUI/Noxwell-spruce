@@ -42,6 +42,8 @@ mkdir -p "$OUTPUT_DIR/data"
 cp "$bin" "$OUTPUT_DIR/"
 cp ext/mupen64plus-core-dento/data/mupen64plus.ini ext/mupen64plus-core-dento/data/mupencheat.txt "$OUTPUT_DIR/data/"
 cp -r LICENSES NOTICE README.md "$OUTPUT_DIR/"
+# the VRU microphone mode's model and dictionary (suxty finds voice/ next to the binary); optional for the build
+if [ -d /build/out/voice ]; then cp -r /build/out/voice "$OUTPUT_DIR/"; fi
 cat > "$OUTPUT_DIR/BUILD_INFO" <<INFO
 repo: $POW2_REPO
 ref: $POW2_VERSION
